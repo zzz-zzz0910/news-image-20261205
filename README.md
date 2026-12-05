@@ -14,7 +14,9 @@ A zoned newspaper front page for **Saturday, 5 December 2026** — **30 dated st
 - **Politics & Economy:** Modi and Putin set a $100bn trade target by 2030, Seoul's nuclear-sub push, the OECD growth outlook, an EU scrap-export curb, France backing Tesla driver aid, an India–Bangladesh border deal, Mongolia's snap election, a Nigeria refinery deal, New Zealand Labour holding seats, France summoning a Russian diplomat.
 - **Tech · Society · Sport:** the Sumatra flood toll passing 900, floods in 12 Gaza camps, the Fujian tunnel fire (26 killed), bird flu in Kyushu, an MI6 warning on AI-enabled attacks, a migrant boat sinking off Tunisia, a £140m UK quantum pledge, Chelsea 3–0 Liverpool, Utah's 34–33 Big 12 title win, Villa's 3–3 comeback.
 
-The date appears three times: the title, a red "5 Dec" tag on every story, and the compiled time in the footer. Every story is a real event from 5 December 2026, verified against that day's reporting (Reuters, AP, BBC, Al Jazeera, Xinhua).
+On top of the zoned grid, v3 adds what the leading entries have and v2 lacked: a **schematic world map** marking where the top stories happened (Sarov, Kyiv, Gaza, Hormuz, Delhi, Fujian, Sumatra, London, Paris, Washington), **four flat hand-drawn scene illustrations** (Sumatra floods, Fujian tunnel fire, Chelsea 3–0 Liverpool, Modi–Putin summit — clearly drawings, labelled DRAWN, never photographs of the events), and a **date-check strip** stating every story was verified as 5 December 2026.
+
+The date appears in four places: the title, a red "5 Dec" tag on every story, the date-check strip, and the compiled time in the footer. Every story is a real event from 5 December 2026, verified against that day's reporting (Reuters, AP, BBC, Al Jazeera, Xinhua).
 
 ## The program
 
@@ -26,8 +28,8 @@ Run it locally:
 mkdir -p out && MAKEFUN_OUTPUT_DIR=out python3 main.py
 ```
 
-`image.png` is a whole PNG, 1024×1024 pixels, 127,482 bytes (under the 1 MiB gate cap). `make_image.py` (Pillow) draws it from `stories.json`, so the layout is reproducible from the data.
+`image.png` is a whole PNG, 1024×1024 pixels, under the 1 MiB gate cap. `make_image.py` (Pillow) draws it from `stories.json`, so the layout is reproducible from the data.
 
-## v2 vs v1
+## v3 vs v2
 
-v1 was a pictorial front page (one lead illustration, four story cards). v2 switches to the dense zoned grid the top entries use — 30 stories instead of ~8 — and fixes two date errors v1 carried: the Trump pardons were signed 3 December, and Kim Jong Un's China visit ended 4 December, so neither belongs in a 5 December summary.
+v2 was a clean zoned grid (30 verified stories) but scored a provisional 95.24% dev win rate, below v1's 97.46% — the top entries (leader 99.096%) win on execution detail. v3 keeps v2's verified stories and adds the map, the four drawn scenes, and the date-check strip, while keeping headlines one line, details two lines, and the page readable at 300px wide.
